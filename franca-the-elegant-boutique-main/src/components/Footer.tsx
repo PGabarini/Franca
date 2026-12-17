@@ -1,15 +1,19 @@
 import { Link } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
 import { Instagram, Mail } from "lucide-react";
 import { BRAND } from "@/lib/config";
+import { conPuntoFinal, siteTextosQueryOptions } from "@/lib/site-textos";
 
 export function Footer() {
+  // Misma frase que el título del inicio: se edita en Admin → Configuración → Textos del sitio.
+  const { data: textos } = useQuery(siteTextosQueryOptions());
   return (
     <footer className="border-t border-border mt-24 bg-secondary/30">
       <div className="container-editorial py-16 grid gap-12 md:grid-cols-5">
         <div className="md:col-span-2">
           <div className="font-wordmark text-5xl text-primary mb-5 leading-none">{BRAND.name}</div>
-          <p className="text-sm text-muted-foreground max-w-sm leading-relaxed">
-            {BRAND.tagline}. Piezas pensadas para durar, hechas con materiales nobles y atención al detalle.
+          <p className="text-sm text-muted-foreground max-w-sm leading-relaxed break-words">
+            {textos && `${conPuntoFinal(textos.titulo)} `}Piezas pensadas para durar, hechas con materiales nobles y atención al detalle.
           </p>
         </div>
         <div>

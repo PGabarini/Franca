@@ -7,12 +7,22 @@ vi.mock("@/integrations/supabase/client", () => ({ supabase: { from } }));
 
 const {
   SITE_TEXTOS_DEFAULT, MAX_HERO_TITULO, MAX_HERO_SUBTITULO, MAX_FRASE_LOGIN,
-  fetchSiteTextos, fetchSiteTextosPublico, guardarSiteTextos,
+  conPuntoFinal, fetchSiteTextos, fetchSiteTextosPublico, guardarSiteTextos,
 } = await import("./site-textos");
 
 beforeEach(() => {
   vi.clearAllMocks();
   upsert.mockResolvedValue({ error: null });
+});
+
+describe("conPuntoFinal", () => {
+  it.each([
+    ["Mates", "Mates."],
+    ['Encontrá la respuesta a "no sé qué ponerme"', 'Encontrá la respuesta a "no sé qué ponerme".'],
+    ["Ya tiene punto.", "Ya tiene punto."],
+    ["¿Qué me pongo?", "¿Qué me pongo?"],
+    ['"Vestir con calma."', '"Vestir con calma."'],
+  ])("%s → %s", (frase, esperado) => expect(conPuntoFinal(frase)).toBe(esperado));
 });
 
 describe("leer los textos", () => {

@@ -32,6 +32,9 @@ export const siteTextosSchema = z.object({
   ),
 });
 
+/** Cierra la frase con un punto, salvo que ya termine en . ! ? o … (con o sin comillas). */
+export const conPuntoFinal = (frase: string) => (/[.!?…]["'”’»)]*$/.test(frase) ? frase : `${frase}.`);
+
 /** Lee los textos y falla si no puede (para el admin, que no debe editar sobre datos falsos). */
 export async function fetchSiteTextos(): Promise<SiteTextos> {
   const { data, error } = await supabase.from("site_textos").select("key, valor");

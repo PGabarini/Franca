@@ -31,6 +31,7 @@ vi.mock("@/integrations/supabase/client", () => ({
 const { SiteTextosSection } = await import("./SiteTextosSection");
 const { HeroTextos } = await import("@/components/HeroTextos");
 const { AuthLayout } = await import("@/components/AuthLayout");
+const { Footer } = await import("@/components/Footer");
 
 const montar = (ui: ReactNode) =>
   render(
@@ -94,6 +95,11 @@ describe("tienda", () => {
     expect(screen.getByText("Chau")).toBeInTheDocument();
     rerender(<HeroTextos titulo="Hola" subtitulo="" />);
     expect(container.querySelector("p")).toBeNull();
+  });
+
+  it("footer: usa la misma frase que el título del inicio", async () => {
+    montar(<Footer />);
+    expect(await screen.findByText(/^Título actual\. Piezas pensadas para durar/)).toBeInTheDocument();
   });
 
   it("login: muestra la frase cargada en el panel", async () => {

@@ -65,7 +65,7 @@ export function SiteTextosSection() {
               onChange={(e) => setForm({ ...form, titulo: e.target.value })}
               className="bg-background border-border rounded-none"
             />
-            <p className="text-xs text-muted-foreground mt-1">{form.titulo.length}/{MAX_HERO_TITULO}</p>
+            <p className="text-xs text-muted-foreground mt-1">{form.titulo.length}/{MAX_HERO_TITULO} · También aparece en el pie de página.</p>
           </div>
           <div>
             <label htmlFor="hero-subtitulo" className="text-xs uppercase tracking-brand text-muted-foreground block mb-2">Subtítulo del inicio</label>
