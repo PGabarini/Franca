@@ -9,6 +9,7 @@ import { Loader2, Upload, Trash2, Plus } from "lucide-react";
 import { datosBancariosQueryOptions, updateDatosBancarios } from "@/lib/datos-bancarios";
 import { siteImagesQueryOptions, updateSiteImage, type SiteImageKey } from "@/lib/site-images";
 import { uploadProductImage } from "@/lib/upload";
+import { SiteTextosSection } from "@/components/admin/SiteTextosSection";
 import {
   codigosAdminQueryOptions, crearCodigo, actualizarCodigo, eliminarCodigo,
   type CodigoDescuento, type TipoDescuento,
@@ -102,6 +103,8 @@ useEffect(() => {
           </Button>
         </form>
       )}
+
+      <SiteTextosSection />
 
       <SiteImagesSection />
 

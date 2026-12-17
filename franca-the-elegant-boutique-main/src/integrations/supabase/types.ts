@@ -493,6 +493,24 @@ export type Database = {
         }
         Relationships: []
       }
+      site_textos: {
+        Row: {
+          key: string
+          updated_at: string
+          valor: string
+        }
+        Insert: {
+          key: string
+          updated_at?: string
+          valor: string
+        }
+        Update: {
+          key?: string
+          updated_at?: string
+          valor?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           id: string

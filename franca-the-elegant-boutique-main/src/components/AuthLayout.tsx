@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { BRAND } from "@/lib/config";
 import editorial from "@/assets/editorial.jpg";
 import { siteImagesQueryOptions } from "@/lib/site-images";
+import { siteTextosQueryOptions } from "@/lib/site-textos";
 import type { ReactNode } from "react";
 
 export function AuthLayout({
@@ -17,6 +18,7 @@ export function AuthLayout({
   footer?: ReactNode;
 }) {
   const { data: siteImages } = useQuery(siteImagesQueryOptions());
+  const { data: textos } = useQuery(siteTextosQueryOptions());
   const sideImg = siteImages?.auth_side?.url || editorial;
   const sideAlt = siteImages?.auth_side?.alt || "";
   return (
@@ -27,12 +29,12 @@ export function AuthLayout({
         <div className="absolute inset-0 bg-gradient-to-br from-foreground/40 via-foreground/10 to-transparent" />
         <div className="relative z-10 h-full flex flex-col justify-between p-12 text-cream">
           <Link to="/" className="font-wordmark text-3xl text-cream">{BRAND.name}</Link>
-          <div className="max-w-sm">
-            <p className="font-serif text-3xl leading-snug">
-              "Vestir con calma. Comprar con intención."
-            </p>
-            <p className="mt-3 text-sm tracking-brand uppercase opacity-80">— {BRAND.name}</p>
-          </div>
+          {textos?.fraseLogin && (
+            <div className="max-w-sm">
+              <p className="font-serif text-3xl leading-snug break-words">{textos.fraseLogin}</p>
+              <p className="mt-3 text-sm tracking-brand uppercase opacity-80">— {BRAND.name}</p>
+            </div>
+          )}
         </div>
       </div>
 

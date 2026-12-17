@@ -11,12 +11,15 @@ import hero from "@/assets/editorial-franca.jpg";
 import editorial from "@/assets/hero-franca.jpg";
 import { siteImagesQueryOptions } from "@/lib/site-images";
 import { categoriasQueryOptions } from "@/lib/categorias";
+import { siteTextosQueryOptions } from "@/lib/site-textos";
+import { HeroTextos } from "@/components/HeroTextos";
 
 export const Route = createFileRoute("/")({
   loader: ({ context: { queryClient } }) => {
     queryClient.ensureQueryData(productsQueryOptions());
     queryClient.ensureQueryData(siteImagesQueryOptions());
     queryClient.ensureQueryData(categoriasQueryOptions());
+    queryClient.ensureQueryData(siteTextosQueryOptions());
   },
   component: Index,
 });
@@ -24,6 +27,7 @@ export const Route = createFileRoute("/")({
 function Index() {
   const { data: products } = useSuspenseQuery(productsQueryOptions());
   const { data: siteImages } = useSuspenseQuery(siteImagesQueryOptions());
+  const { data: textos } = useSuspenseQuery(siteTextosQueryOptions());
 
   // 1. Traemos las categorías desde Supabase
   const { data: categoriasData } = useSuspenseQuery(categoriasQueryOptions());
@@ -53,12 +57,7 @@ function Index() {
 
             <div className="relative z-10 h-full container-editorial flex items-end md:items-center pb-16 md:pb-0">
               <div className="max-w-xl text-cream fade-up">
-              <h1 className="font-serif text-5xl md:text-6xl lg:text-7xl leading-[1.02] mt-5 text-balance text-cream">
-                Encontrá la respuesta a "no sé qué ponerme"
-              </h1>
-                <p className="mt-6 text-cream/90 leading-relaxed max-w-md text-sm md:text-base">
-                  Básicos combinables y atemporales, hechos para durar.
-                </p>
+                <HeroTextos titulo={textos.titulo} subtitulo={textos.subtitulo} />
                 <div className="mt-8 flex flex-col sm:flex-row gap-3">
                   <Button asChild size="lg" className="bg-cream text-primary hover:bg-cream/90 rounded-none uppercase tracking-brand text-xs h-12 px-8">
                     <Link to="/catalogo">

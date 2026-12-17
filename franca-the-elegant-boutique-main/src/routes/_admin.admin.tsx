@@ -94,7 +94,7 @@ function AdminHome() {
         </Link>
         <Link to="/admin/configuracion" className="border border-border p-8 hover:bg-muted/40 transition-colors">
           <h2 className="font-serif text-2xl">Configuración</h2>
-          <p className="text-sm text-muted-foreground mt-2">Datos bancarios, imágenes del sitio, locales de retiro y códigos de descuento.</p>
+          <p className="text-sm text-muted-foreground mt-2">Datos bancarios, textos e imágenes del sitio, locales de retiro y códigos de descuento.</p>
         </Link>
       </div>
 
