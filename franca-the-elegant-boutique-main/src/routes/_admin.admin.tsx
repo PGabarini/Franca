@@ -60,7 +60,7 @@ function AdminHome() {
   };
 
   return (
-    <div className="container-editorial py-12 md:py-16 max-w-3xl">
+    <div className="container-editorial py-8 md:py-16 max-w-3xl">
       <span className="text-xs uppercase tracking-brand text-muted-foreground">Administración</span>
       <h1 className="font-serif text-4xl md:text-5xl mt-3">Panel</h1>
       <p className="text-muted-foreground mt-4">Gestioná el catálogo de Franca y los administradores.</p>
@@ -75,24 +75,24 @@ function AdminHome() {
         </div>
       )}
 
-      <div className="mt-10 grid gap-6 md:grid-cols-2">
-        <Link to="/admin/productos" className="border border-border p-8 hover:bg-muted/40 transition-colors">
+      <div className="mt-8 md:mt-10 grid gap-3 md:gap-6 md:grid-cols-2">
+        <Link to="/admin/productos" className="border border-border p-5 md:p-8 hover:bg-muted/40 transition-colors">
           <h2 className="font-serif text-2xl">Productos</h2>
           <p className="text-sm text-muted-foreground mt-2">Listar, editar y eliminar piezas del catálogo.</p>
         </Link>
-        <Link to="/admin/productos/nuevo" className="border border-border p-8 hover:bg-muted/40 transition-colors">
+        <Link to="/admin/productos/nuevo" className="border border-border p-5 md:p-8 hover:bg-muted/40 transition-colors">
           <h2 className="font-serif text-2xl">Nuevo producto</h2>
           <p className="text-sm text-muted-foreground mt-2">Subí una nueva prenda al catálogo.</p>
         </Link>
-        <Link to="/admin/pedidos" className="border border-border p-8 hover:bg-muted/40 transition-colors">
+        <Link to="/admin/pedidos" className="border border-border p-5 md:p-8 hover:bg-muted/40 transition-colors">
           <h2 className="font-serif text-2xl">Pedidos</h2>
           <p className="text-sm text-muted-foreground mt-2">Ver pedidos, comprobantes y actualizar estados.</p>
         </Link>
-        <Link to="/admin/configuracion" hash="categorias" className="border border-border p-8 hover:bg-muted/40 transition-colors">
+        <Link to="/admin/configuracion" hash="categorias" className="border border-border p-5 md:p-8 hover:bg-muted/40 transition-colors">
           <h2 className="font-serif text-2xl">Categorías</h2>
           <p className="text-sm text-muted-foreground mt-2">Agregar, renombrar, ordenar u ocultar categorías del catálogo.</p>
         </Link>
-        <Link to="/admin/configuracion" className="border border-border p-8 hover:bg-muted/40 transition-colors">
+        <Link to="/admin/configuracion" className="border border-border p-5 md:p-8 hover:bg-muted/40 transition-colors">
           <h2 className="font-serif text-2xl">Configuración</h2>
           <p className="text-sm text-muted-foreground mt-2">Datos bancarios, textos e imágenes del sitio, locales de retiro y códigos de descuento.</p>
         </Link>

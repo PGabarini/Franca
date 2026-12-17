@@ -15,7 +15,7 @@ import { categoriasQueryOptions } from "@/lib/categorias";
 import { createAdminProduct, updateAdminProduct } from "@/server/admin.functions";
 import { getAccessToken } from "@/lib/auth-headers";
 import { ProductImagesManager } from "./ProductImagesManager";
-import { uploadProductImage } from "@/lib/upload";
+import { IMAGE_ACCEPT, uploadProductImage } from "@/lib/upload";
 import { resolveImg } from "@/lib/products";
 import { Upload, X } from "lucide-react";
 
@@ -39,7 +39,7 @@ function ColoresEditor({ value, onChange }: { value: string[]; onChange: (next: 
       {value.length > 0 && (
         <div className="flex flex-wrap gap-2">
           {value.map((c, i) => (
-            <span key={`${c}-${i}`} className="inline-flex items-center gap-1.5 h-8 pl-3 pr-1 border border-border bg-secondary/40 text-sm">
+            <span key={`${c}-${i}`} className="inline-flex items-center gap-1.5 min-h-8 pl-3 pr-1 border border-border bg-secondary/40 text-sm">
               {c}
               <button type="button" onClick={() => remove(i)} className="h-6 w-6 grid place-items-center hover:bg-secondary" aria-label={`Quitar ${c}`}>
                 <X className="h-3.5 w-3.5" />
@@ -48,7 +48,7 @@ function ColoresEditor({ value, onChange }: { value: string[]; onChange: (next: 
           ))}
         </div>
       )}
-      <div className="flex gap-2">
+      <div className="flex items-center gap-2">
         <Input
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
@@ -168,7 +168,7 @@ export function ProductoForm({ initial, mode }: { initial?: ProductoFormValues; 
   };
 
   return (
-    <form onSubmit={onSubmit} className="grid gap-6 max-w-3xl">
+    <form onSubmit={onSubmit} className="grid grid-cols-1 gap-6 max-w-3xl">
       <div className="grid gap-2">
         <Label htmlFor="nombre">Nombre</Label>
         <Input id="nombre" value={v.nombre} onChange={(e) => setNombre(e.target.value)} />
@@ -194,12 +194,12 @@ export function ProductoForm({ initial, mode }: { initial?: ProductoFormValues; 
       <div className="grid grid-cols-2 gap-4">
         <div className="grid gap-2">
           <Label htmlFor="precio">Precio (ARS)</Label>
-          <Input id="precio" type="number" min={0} value={v.precio}
+          <Input id="precio" type="number" inputMode="decimal" min={0} value={v.precio} onFocus={(e) => e.target.select()}
             onChange={(e) => set("precio", Number(e.target.value))} />
         </div>
         <div className="grid gap-2">
           <Label htmlFor="stock">Stock</Label>
-          <Input id="stock" type="number" min={0} value={v.stock}
+          <Input id="stock" type="number" inputMode="numeric" min={0} value={v.stock} onFocus={(e) => e.target.select()}
             onChange={(e) => set("stock", Number(e.target.value))} />
         </div>
       </div>
@@ -209,6 +209,7 @@ export function ProductoForm({ initial, mode }: { initial?: ProductoFormValues; 
         <Input
           id="costo"
           type="number"
+          inputMode="decimal"
           min={0}
           step="0.01"
           value={v.costo ?? ""}
@@ -223,8 +224,8 @@ export function ProductoForm({ initial, mode }: { initial?: ProductoFormValues; 
         </p>
       </div>
 
-      <div className="grid grid-cols-2 gap-4">
-        <div className="grid gap-2">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-4">
+        <div className="grid gap-2 content-start">
           <Label htmlFor="categoria">Categoría</Label>
           <select id="categoria" value={v.categoria}
             onChange={(e) => set("categoria", e.target.value)}
@@ -236,13 +237,13 @@ export function ProductoForm({ initial, mode }: { initial?: ProductoFormValues; 
             {categoriasOpts.map((c) => <option key={c} value={c}>{c}</option>)}
           </select>
         </div>
-        <div className="grid gap-2">
+        <div className="grid gap-2 content-start">
           <Label htmlFor="color">Colores disponibles</Label>
           <ColoresEditor
             value={v.color}
             onChange={(next) => set("color", next)}
           />
-          <p className="text-xs text-muted-foreground">Escribí un color y presioná Enter (o coma) para agregarlo. Hasta 20 colores.</p>
+          <p className="text-xs text-muted-foreground">Escribí un color y tocá Agregar (o Enter). Hasta 20 colores.</p>
         </div>
       </div>
 
@@ -256,18 +257,18 @@ export function ProductoForm({ initial, mode }: { initial?: ProductoFormValues; 
               <div className="h-full w-full grid place-items-center text-xs text-muted-foreground">Sin imagen</div>
             )}
           </div>
-          <div className="grid gap-2 flex-1">
+          <div className="grid grid-cols-1 gap-2 flex-1 min-w-0">
             <label className="inline-flex">
               <input
                 type="file"
-                accept="image/jpeg,image/png,image/webp,image/avif"
+                accept={IMAGE_ACCEPT}
                 className="hidden"
                 onChange={handleFileChange}
                 disabled={uploading}
               />
               <span className={`inline-flex items-center gap-2 h-10 px-4 border border-border cursor-pointer text-sm ${uploading ? "opacity-50 pointer-events-none" : "hover:bg-secondary/40"}`}>
                 <Upload className="h-4 w-4" />
-                {uploading ? "Subiendo…" : "Subir desde tu PC"}
+                {uploading ? "Subiendo…" : "Subir foto"}
               </span>
             </label>
             <Input
@@ -277,7 +278,7 @@ export function ProductoForm({ initial, mode }: { initial?: ProductoFormValues; 
               placeholder="o pegá una URL https://..."
             />
             <p className="text-xs text-muted-foreground">
-              JPG, PNG, WEBP o AVIF. Hasta 5MB.
+              JPG, PNG, WEBP o AVIF. Si pesa más de 5MB se achica sola.
             </p>
           </div>
         </div>
@@ -312,7 +313,7 @@ export function ProductoForm({ initial, mode }: { initial?: ProductoFormValues; 
           </div>
           <div className="grid gap-3">
             {v.talles.map((t) => (
-              <div key={t} className="grid grid-cols-[60px_1fr] items-center gap-3">
+              <div key={t} className="grid grid-cols-[2.75rem_minmax(0,1fr)] md:grid-cols-[60px_1fr] items-center gap-2 md:gap-3">
                 <span className="text-sm font-medium">{t}</span>
                 <Input
                   value={v.talles_medidas[t] ?? ""}
@@ -328,18 +329,18 @@ export function ProductoForm({ initial, mode }: { initial?: ProductoFormValues; 
         </div>
       )}
 
-      <div className="flex gap-6 items-center">
-        <label className="flex items-center gap-2 text-sm">
-          <input type="checkbox" checked={v.destacado} onChange={(e) => set("destacado", e.target.checked)} />
+      <div className="flex flex-wrap gap-x-6 items-center">
+        <label className="flex items-center gap-2 text-sm min-h-11 md:min-h-0">
+          <input type="checkbox" className="h-5 w-5 md:h-4 md:w-4" checked={v.destacado} onChange={(e) => set("destacado", e.target.checked)} />
           Destacado
         </label>
-        <label className="flex items-center gap-2 text-sm">
-          <input type="checkbox" checked={v.activo} onChange={(e) => set("activo", e.target.checked)} />
+        <label className="flex items-center gap-2 text-sm min-h-11 md:min-h-0">
+          <input type="checkbox" className="h-5 w-5 md:h-4 md:w-4" checked={v.activo} onChange={(e) => set("activo", e.target.checked)} />
           Activo (visible en tienda)
         </label>
       </div>
 
-      <div className="flex gap-3 pt-4 border-t border-border">
+      <div className="flex flex-col sm:flex-row gap-3 pt-4 border-t border-border">
         <Button type="submit" variant="hero" size="lg" disabled={busy}>
           {busy ? "Guardando…" : mode === "create" ? "Crear producto" : "Guardar cambios"}
         </Button>

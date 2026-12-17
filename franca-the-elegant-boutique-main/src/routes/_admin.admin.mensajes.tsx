@@ -32,7 +32,7 @@ function AdminMensajes() {
   };
 
   return (
-    <div className="container-editorial py-12">
+    <div className="container-editorial py-8 md:py-12">
       <div className="flex items-center justify-between flex-wrap gap-4 mb-8">
         <div>
           <span className="text-xs uppercase tracking-brand text-muted-foreground">Bandeja</span>
@@ -65,21 +65,21 @@ function AdminMensajes() {
           {mensajes.map((m) => (
             <article
               key={m.id}
-              className={`border rounded-lg p-5 ${m.leido ? "border-border bg-background" : "border-primary/30 bg-secondary/20"}`}
+              className={`border rounded-lg p-4 md:p-5 ${m.leido ? "border-border bg-background" : "border-primary/30 bg-secondary/20"}`}
             >
               <div className="flex items-start justify-between flex-wrap gap-3">
-                <div>
+                <div className="min-w-0 max-w-full">
                   <div className="flex items-center gap-2">
                     <h3 className="font-medium">{m.nombre}</h3>
                     {!m.leido && <Badge variant="default" className="text-[10px]">Nuevo</Badge>}
                   </div>
-                  <div className="text-xs text-muted-foreground mt-1 flex items-center flex-wrap gap-3">
-                    <a href={`mailto:${m.email}`} className="flex items-center gap-1 hover:text-foreground">
-                      <Mail className="h-3 w-3" /> {m.email}
+                  <div className="text-xs text-muted-foreground mt-1 flex items-center flex-wrap gap-x-3 md:gap-y-3">
+                    <a href={`mailto:${m.email}`} className="admin-tap max-w-full break-all flex items-center gap-1.5 hover:text-foreground">
+                      <Mail className="h-3 w-3 shrink-0" /> {m.email}
                     </a>
                     {m.telefono && (
-                      <a href={`https://wa.me/${m.telefono.replace(/\D/g, "")}`} target="_blank" rel="noreferrer" className="flex items-center gap-1 hover:text-foreground">
-                        <Phone className="h-3 w-3" /> {m.telefono} <ExternalLink className="h-3 w-3" />
+                      <a href={`https://wa.me/${m.telefono.replace(/\D/g, "")}`} target="_blank" rel="noreferrer" className="admin-tap max-w-full break-all flex items-center gap-1.5 hover:text-foreground">
+                        <Phone className="h-3 w-3 shrink-0" /> {m.telefono} <ExternalLink className="h-3 w-3 shrink-0" />
                       </a>
                     )}
                     <span>{new Date(m.created_at).toLocaleString("es-AR")}</span>
@@ -89,14 +89,14 @@ function AdminMensajes() {
                   size="sm"
                   variant={m.leido ? "outline" : "default"}
                   onClick={() => toggleLeido(m.id, !m.leido)}
-                  className="gap-2"
+                  className="gap-2 w-full sm:w-auto"
                 >
                   <Check className="h-4 w-4" />
                   {m.leido ? "Marcar no leído" : "Marcar leído"}
                 </Button>
               </div>
               <p className="mt-3 text-xs uppercase tracking-brand text-muted-foreground">{m.asunto}</p>
-              <p className="mt-2 text-sm whitespace-pre-wrap leading-relaxed">{m.mensaje}</p>
+              <p className="mt-2 text-sm whitespace-pre-wrap break-words leading-relaxed">{m.mensaje}</p>
             </article>
           ))}
         </div>

@@ -175,3 +175,18 @@
     to { opacity: 1; transform: translateY(0); }
   }
 }
+
+/* Panel de administración en el celular: campos y botones cómodos para el dedo.
+   Los campos van en 16px porque con menos el iPhone hace zoom solo al tocarlos. */
+@media (max-width: 767px) {
+  .admin-panel :is(input:not([type="checkbox"], [type="radio"], [type="file"]), select, textarea, [role="combobox"]) {
+    min-height: 2.75rem;
+    font-size: 1rem;
+  }
+  .admin-panel :is(button, .admin-tap) {
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+  }
+  /* La burbuja es para clientes y en el panel tapa los botones. */
+  body:has(.admin-panel) .whatsapp { display: none; }
+}

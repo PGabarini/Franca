@@ -22,7 +22,7 @@ vi.mock("@/integrations/supabase/client", () => ({ supabase: {} }));
 vi.mock("@/lib/categorias", () => ({ categoriasQueryOptions: () => ({}) }));
 vi.mock("@/server/admin.functions", () => ({ createAdminProduct, updateAdminProduct }));
 vi.mock("@/lib/auth-headers", () => ({ getAccessToken: async () => "token-de-prueba" }));
-vi.mock("@/lib/upload", () => ({ uploadProductImage }));
+vi.mock("@/lib/upload", () => ({ IMAGE_ACCEPT: "image/jpeg,image/png", uploadProductImage }));
 vi.mock("sonner", () => ({ toast }));
 vi.mock("./ProductImagesManager", () => ({ ProductImagesManager: () => <div data-testid="galeria" /> }));
 

@@ -36,7 +36,7 @@ export function Footer() {
         <div>
           <h4 className="text-xs uppercase tracking-brand mb-4">Contacto</h4>
           <ul className="space-y-2 text-sm text-muted-foreground">
-            <li className="flex items-center gap-2"><Mail className="h-4 w-4" /> {BRAND.email}</li>
+            <li className="flex items-center gap-2"><Mail className="h-4 w-4 shrink-0" /> <span className="min-w-0 [overflow-wrap:anywhere]">{BRAND.email}</span></li>
             <a href="https://www.instagram.com/franca2001_/" target="_blank" rel="noopener noreferrer" ><li className="flex items-center gap-2"><Instagram className="h-4 w-4" /> {BRAND.instagram}</li></a>
           </ul>
         </div>

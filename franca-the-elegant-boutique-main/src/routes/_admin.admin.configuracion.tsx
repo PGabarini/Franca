@@ -8,7 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Loader2, Upload, Trash2, Plus } from "lucide-react";
 import { datosBancariosQueryOptions, updateDatosBancarios } from "@/lib/datos-bancarios";
 import { siteImagesQueryOptions, updateSiteImage, type SiteImageKey } from "@/lib/site-images";
-import { uploadProductImage } from "@/lib/upload";
+import { IMAGE_ACCEPT, uploadProductImage } from "@/lib/upload";
 import { SiteTextosSection } from "@/components/admin/SiteTextosSection";
 import {
   codigosAdminQueryOptions, crearCodigo, actualizarCodigo, eliminarCodigo,
@@ -28,6 +28,11 @@ export const Route = createFileRoute("/_admin/admin/configuracion")({
   head: () => ({ meta: [{ title: "Configuración — Admin Franca" }] }),
   component: AdminConfig,
 });
+
+const SECCIONES = [
+  ["textos", "Textos"], ["imagenes", "Imágenes"], ["categorias", "Categorías"],
+  ["locales", "Locales"], ["codigos", "Descuentos"],
+] as const;
 
 function AdminConfig() {
   const { data, isLoading, refetch } = useQuery(datosBancariosQueryOptions());
@@ -79,8 +84,21 @@ useEffect(() => {
   };
 
   return (
-    <div className="container-editorial py-12 md:py-16 max-w-2xl">
+    <div className="container-editorial py-8 md:py-16 max-w-2xl">
       <span className="text-xs uppercase tracking-brand text-muted-foreground">Administración</span>
+      {/* La página es larga: en el celular, accesos directos a cada sección */}
+      <div className="md:hidden flex flex-wrap gap-2 mt-4 mb-6">
+        {SECCIONES.map(([id, nombre]) => (
+          <button
+            key={id}
+            type="button"
+            onClick={() => document.getElementById(id)?.scrollIntoView()}
+            className="border border-border px-3 text-sm"
+          >
+            {nombre}
+          </button>
+        ))}
+      </div>
       <h1 className="font-serif text-4xl md:text-5xl mt-3 mb-2">Datos bancarios</h1>
       <p className="text-muted-foreground mb-8">Estos datos se muestran al cliente en el checkout para que realice la transferencia.</p>
 
@@ -150,7 +168,7 @@ function LocalesRetiroSection() {
   };
 
   return (
-    <div className="mt-16">
+    <div id="locales" className="mt-16 scroll-mt-24">
       <h2 className="font-serif text-3xl mb-2">Locales de retiro</h2>
       <p className="text-muted-foreground mb-8">Configurá los puntos físicos donde el cliente puede retirar su pedido. Sólo se muestran los activos.</p>
 
@@ -266,7 +284,7 @@ function LocalRow({ local, onChanged }: { local: LocalRetiro; onChanged: () => v
           <label className="text-xs uppercase tracking-brand text-muted-foreground block mb-2">Notas</label>
           <Textarea value={form.notas} onChange={(e) => setForm({ ...form, notas: e.target.value })} rows={2} className="bg-background border-border rounded-none" />
         </div>
-        <div className="grid grid-cols-[120px_1fr] gap-3 items-end">
+        <div className="grid grid-cols-1 md:grid-cols-[120px_1fr] gap-3 items-end">
           <Field label="Orden" value={form.orden} onChange={(v) => setForm({ ...form, orden: v })} type="number" />
           <div className="flex gap-2">
             <Button type="button" variant="hero" onClick={handleGuardar} disabled={saving}>
@@ -281,8 +299,8 @@ function LocalRow({ local, onChanged }: { local: LocalRetiro; onChanged: () => v
   }
 
   return (
-    <div className="border border-border p-4 flex items-start justify-between gap-4">
-      <div className="flex-1 min-w-0">
+    <div className="border border-border p-4 flex flex-col md:flex-row items-stretch md:items-start justify-between gap-3 md:gap-4">
+      <div className="flex-1 min-w-0 break-words">
         <div className="flex items-center gap-2 flex-wrap">
           <p className="font-medium">{local.nombre}</p>
           <span className={`text-xs px-2 py-0.5 ${local.activo ? "bg-secondary" : "bg-muted text-muted-foreground"}`}>
@@ -305,7 +323,7 @@ function LocalRow({ local, onChanged }: { local: LocalRetiro; onChanged: () => v
           {local.activo ? "Desactivar" : "Activar"}
         </Button>
         <Button type="button" variant="outline" onClick={() => setEditing(true)} className="rounded-none">Editar</Button>
-        <Button type="button" variant="outline" onClick={handleEliminar} className="rounded-none text-destructive">
+        <Button type="button" variant="outline" onClick={handleEliminar} aria-label="Eliminar" className="rounded-none text-destructive">
           <Trash2 className="h-4 w-4" />
         </Button>
       </div>
@@ -464,7 +482,7 @@ function CategoriaRow({ categoria, onChanged }: { categoria: Categoria; onChange
           {categoria.activo ? "Desactivar" : "Activar"}
         </Button>
         <Button type="button" variant="outline" onClick={() => setEditing(true)} className="rounded-none">Editar</Button>
-        <Button type="button" variant="outline" onClick={handleEliminar} className="rounded-none text-destructive">
+        <Button type="button" variant="outline" onClick={handleEliminar} aria-label="Eliminar" className="rounded-none text-destructive">
           <Trash2 className="h-4 w-4" />
         </Button>
       </div>
@@ -505,7 +523,7 @@ function DiscountCodesSection() {
   };
 
   return (
-    <div className="mt-16">
+    <div id="codigos" className="mt-16 scroll-mt-24">
       <h2 className="font-serif text-3xl mb-2">Códigos de descuento</h2>
       <p className="text-muted-foreground mb-8">Creá códigos por porcentaje o monto fijo. Podés desactivarlos sin borrarlos.</p>
 
@@ -677,7 +695,7 @@ function CodigoRow({ codigo, onChanged }: { codigo: CodigoDescuento; onChanged: 
           {codigo.activo ? "Desactivar" : "Activar"}
         </Button>
         <Button type="button" variant="outline" onClick={() => setEditing(true)} className="rounded-none">Editar</Button>
-        <Button type="button" variant="outline" onClick={handleEliminar} className="rounded-none text-destructive">
+        <Button type="button" variant="outline" onClick={handleEliminar} aria-label="Eliminar" className="rounded-none text-destructive">
           <Trash2 className="h-4 w-4" />
         </Button>
       </div>
@@ -695,7 +713,7 @@ function SiteImagesSection() {
   const { data, isLoading, refetch } = useQuery(siteImagesQueryOptions());
 
   return (
-    <div className="mt-16">
+    <div id="imagenes" className="mt-16 scroll-mt-24">
       <h2 className="font-serif text-3xl mb-2">Imágenes del sitio</h2>
       <p className="text-muted-foreground mb-8">Reemplazá las fotos que aparecen en el inicio y en el login.</p>
       {isLoading ? (
@@ -778,14 +796,14 @@ function ImageRow({
 
   return (
     <div className="border border-border p-4 flex flex-col md:flex-row gap-4">
-      <div className="w-full md:w-48 aspect-[4/5] bg-secondary/30 overflow-hidden flex items-center justify-center shrink-0">
+      <div className="w-32 md:w-48 aspect-[4/5] bg-secondary/30 overflow-hidden flex items-center justify-center shrink-0">
         {current ? (
           <img src={current} alt={altValue} className="h-full w-full object-cover" />
         ) : (
           <span className="text-xs text-muted-foreground">Sin imagen</span>
         )}
       </div>
-      <div className="flex-1 space-y-3">
+      <div className="flex-1 min-w-0 space-y-3">
         <div>
           <h3 className="font-medium">{label}</h3>
           <p className="text-xs text-muted-foreground">{description}</p>
@@ -797,13 +815,13 @@ function ImageRow({
             <Button type="button" variant="outline" onClick={saveAlt} className="rounded-none">Guardar</Button>
           </div>
         </div>
-        <div className="flex gap-2 items-center">
-          <input ref={inputRef} type="file" accept="image/*" onChange={handleFile} className="hidden" />
+        <div className="flex flex-col md:flex-row gap-2 items-start md:items-center">
+          <input ref={inputRef} type="file" accept={IMAGE_ACCEPT} onChange={handleFile} className="hidden" />
           <Button type="button" variant="hero" onClick={() => inputRef.current?.click()} disabled={uploading}>
             {uploading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />}
             {uploading ? "Subiendo…" : "Reemplazar imagen"}
           </Button>
-          <span className="text-xs text-muted-foreground">JPG, PNG, WEBP o AVIF · máx 5MB</span>
+          <span className="text-xs text-muted-foreground">JPG, PNG, WEBP o AVIF</span>
         </div>
       </div>
     </div>

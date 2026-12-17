@@ -69,13 +69,13 @@ export function Header() {
           {/* Center: wordmark */}
           <Link
             to="/"
-            className="absolute left-1/2 -translate-x-1/2 font-wordmark text-3xl md:text-4xl text-primary leading-none"
+            className="absolute left-1/2 -translate-x-1/2 font-wordmark text-2xl min-[360px]:text-3xl md:text-4xl text-primary leading-none"
           >
             {BRAND.name}
           </Link>
 
           {/* Right: account + cart */}
-          <div className="flex items-center gap-1 md:gap-2 flex-1 justify-end">
+          <div className="flex items-center gap-0 md:gap-2 -mr-2 md:mr-0 flex-1 justify-end">
             <Link to="/catalogo" aria-label="Buscar" className="p-2 md:hidden hover:opacity-70 transition-opacity">
               <Search className="h-5 w-5" />
             </Link>

@@ -49,14 +49,14 @@ function AdminPedidos() {
   const lista = (pedidos ?? []).filter((p) => filtro === "todos" || p.estado === filtro);
 
   return (
-    <div className="container-editorial py-12 md:py-16">
+    <div className="container-editorial py-8 md:py-16">
       <span className="text-xs uppercase tracking-brand text-muted-foreground">Administración</span>
-      <h1 className="font-serif text-4xl md:text-5xl mt-3 mb-8">Pedidos</h1>
+      <h1 className="font-serif text-4xl md:text-5xl mt-3 mb-6 md:mb-8">Pedidos</h1>
 
-      <div className="mb-6 flex items-center gap-3">
+      <div className="mb-6 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
         <span className="text-sm text-muted-foreground">Filtrar por estado:</span>
         <Select value={filtro} onValueChange={(v) => setFiltro(v as EstadoPedido | "todos")}>
-          <SelectTrigger className="w-64"><SelectValue /></SelectTrigger>
+          <SelectTrigger className="w-full sm:w-64" aria-label="Filtrar por estado"><SelectValue /></SelectTrigger>
           <SelectContent>
             <SelectItem value="todos">Todos</SelectItem>
             {ESTADOS.map((e) => (
@@ -105,9 +105,18 @@ function PedidoCard({ pedido }: { pedido: PedidoRow }) {
 
   const verComprobante = async () => {
     if (!pedido.comprobante_url) return;
-    const url = await comprobanteSignedUrl(pedido.comprobante_url);
-    if (url) window.open(url, "_blank");
-    else toast.error("No pudimos abrir el comprobante");
+    // La pestaña se abre antes de pedir el link: si no, el celular la bloquea como ventana emergente.
+    const pestana = window.open("", "_blank");
+    const url = await comprobanteSignedUrl(pedido.comprobante_url).catch(() => null);
+    if (!url) {
+      pestana?.close();
+      toast.error("No pudimos abrir el comprobante");
+    } else if (pestana) {
+      pestana.opener = null;
+      pestana.location.href = url;
+    } else {
+      window.location.assign(url);
+    }
   };
 
   return (
@@ -130,7 +139,7 @@ function PedidoCard({ pedido }: { pedido: PedidoRow }) {
 
       {open && (
         <div className="border-t border-border p-4 md:p-6 space-y-5">
-          <div className="grid sm:grid-cols-2 gap-4 text-sm">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
             <Info label="Email" value={pedido.cliente_email ?? "—"} />
             <Info label="Teléfono" value={pedido.cliente_telefono ?? "—"} />
             <Info label="Dirección" value={pedido.direccion_envio ?? "—"} />
@@ -143,7 +152,7 @@ function PedidoCard({ pedido }: { pedido: PedidoRow }) {
             {itemsQuery.isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : (
               <ul className="text-sm divide-y divide-border border-y border-border">
                 {(itemsQuery.data ?? []).map((it) => (
-                  <li key={it.id} className="flex justify-between py-2">
+                  <li key={it.id} className="flex justify-between gap-4 py-2">
                     <span>{it.nombre_snapshot} — Talle {it.talle} × {it.cantidad}</span>
                     <span className="tabular-nums">{formatPrice(it.precio_unitario * it.cantidad)}</span>
                   </li>
@@ -158,10 +167,10 @@ function PedidoCard({ pedido }: { pedido: PedidoRow }) {
                 <FileText className="h-4 w-4" /> Ver comprobante
               </Button>
             )}
-            <div className="flex items-center gap-2 ml-auto">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-2 w-full sm:w-auto sm:ml-auto">
               <span className="text-xs text-muted-foreground">Cambiar estado:</span>
               <Select value={pedido.estado} onValueChange={(v) => handleEstado(v as EstadoPedido)} disabled={updating}>
-                <SelectTrigger className="w-56"><SelectValue /></SelectTrigger>
+                <SelectTrigger className="w-full sm:w-56" aria-label="Cambiar estado"><SelectValue /></SelectTrigger>
                 <SelectContent>
                   {ESTADOS.map((e) => (
                     <SelectItem key={e} value={e}>{ESTADO_LABELS[e]}</SelectItem>
@@ -178,9 +187,9 @@ function PedidoCard({ pedido }: { pedido: PedidoRow }) {
 
 function Info({ label, value }: { label: string; value: string }) {
   return (
-    <div>
+    <div className="min-w-0">
       <p className="text-xs uppercase tracking-brand text-muted-foreground">{label}</p>
-      <p className="mt-1">{value}</p>
+      <p className="mt-1 break-words">{value}</p>
     </div>
   );
 }

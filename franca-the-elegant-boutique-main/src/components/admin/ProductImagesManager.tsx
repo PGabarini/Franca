@@ -10,7 +10,7 @@ import {
 } from "@/server/admin.functions";
 import { getAccessToken } from "@/lib/auth-headers";
 import { resolveImg } from "@/lib/products";
-import { uploadProductImage } from "@/lib/upload";
+import { IMAGE_ACCEPT, uploadProductImage } from "@/lib/upload";
 
 type Img = { id: string; producto_id: string; url: string; alt: string; orden: number };
 
@@ -135,7 +135,7 @@ export function ProductImagesManager({ productoId }: { productoId: string }) {
     setImgs((s) => s.map((x) => (x.id === id ? { ...x, ...patch } : x)));
 
   return (
-    <div className="border-t border-border pt-6 mt-2 grid gap-4">
+    <div className="border-t border-border pt-6 mt-2 grid grid-cols-1 gap-4">
       <div>
         <h3 className="font-serif text-2xl">Galería de imágenes</h3>
         <p className="text-xs text-muted-foreground mt-1">
@@ -148,9 +148,9 @@ export function ProductImagesManager({ productoId }: { productoId: string }) {
       ) : imgs.length === 0 ? (
         <p className="text-sm text-muted-foreground">Aún no hay imágenes adicionales.</p>
       ) : (
-        <div className="grid gap-3">
+        <div className="grid grid-cols-1 gap-3">
           {imgs.map((img, i) => (
-            <div key={img.id} className="grid grid-cols-[80px_1fr_auto] gap-3 items-start border border-border p-3">
+            <div key={img.id} className="grid grid-cols-[80px_minmax(0,1fr)] md:grid-cols-[80px_1fr_auto] gap-3 items-start border border-border p-3">
               <div className="w-20 h-24 bg-secondary/40">
                 <img src={resolveImg(img.url)} alt={img.alt} className="h-full w-full object-cover" />
               </div>
@@ -158,11 +158,11 @@ export function ProductImagesManager({ productoId }: { productoId: string }) {
                 <Input value={img.url} onChange={(e) => update(img.id, { url: e.target.value })} placeholder="p2 o https://..." />
                 <Input value={img.alt} onChange={(e) => update(img.id, { alt: e.target.value })} placeholder='Alt: "Vista frontal"' />
               </div>
-              <div className="flex flex-col gap-1">
-                <Button type="button" size="icon" variant="outline" onClick={() => move(i, -1)} disabled={i === 0 || busyId !== null} aria-label="Subir">
+              <div className="col-span-2 md:col-span-1 flex md:flex-col gap-2 md:gap-1 [&>button]:flex-1 md:[&>button]:flex-none">
+                <Button type="button" size="icon" variant="outline" onClick={() => move(i, -1)} disabled={i === 0 || busyId !== null} aria-label="Mover arriba">
                   <ArrowUp className="h-4 w-4" />
                 </Button>
-                <Button type="button" size="icon" variant="outline" onClick={() => move(i, 1)} disabled={i === imgs.length - 1 || busyId !== null} aria-label="Bajar">
+                <Button type="button" size="icon" variant="outline" onClick={() => move(i, 1)} disabled={i === imgs.length - 1 || busyId !== null} aria-label="Mover abajo">
                   <ArrowDown className="h-4 w-4" />
                 </Button>
                 <Button type="button" size="icon" variant="outline" onClick={() => handleSave(img)} disabled={busyId === img.id} aria-label="Guardar">
@@ -177,7 +177,7 @@ export function ProductImagesManager({ productoId }: { productoId: string }) {
         </div>
       )}
 
-      <div className="grid gap-3 border border-dashed border-border p-3">
+      <div className="grid grid-cols-1 gap-3 border border-dashed border-border p-3">
         <Label className="text-xs uppercase tracking-brand">Agregar imagen</Label>
 
         <Input value={newAlt} onChange={(e) => setNewAlt(e.target.value)} placeholder='Alt (opcional): "Espalda"' />
@@ -185,7 +185,7 @@ export function ProductImagesManager({ productoId }: { productoId: string }) {
         <label className="inline-flex">
           <input
             type="file"
-            accept="image/jpeg,image/png,image/webp,image/avif"
+            accept={IMAGE_ACCEPT}
             multiple
             className="hidden"
             onChange={handleFileUpload}
@@ -193,13 +193,13 @@ export function ProductImagesManager({ productoId }: { productoId: string }) {
           />
           <span className={`inline-flex items-center justify-center gap-2 h-10 px-4 border border-border cursor-pointer text-sm w-full ${uploading ? "opacity-50 pointer-events-none" : "hover:bg-secondary/40"}`}>
             <Upload className="h-4 w-4" />
-            {uploading ? "Subiendo…" : "Subir desde tu PC (JPG/PNG/WEBP, máx. 5MB)"}
+            {uploading ? "Subiendo…" : "Subir fotos (JPG, PNG o WEBP)"}
           </span>
         </label>
 
         <div className="text-xs text-muted-foreground text-center">o pegá una URL</div>
 
-        <div className="grid grid-cols-[1fr_auto] gap-2">
+        <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2">
           <Input value={newUrl} onChange={(e) => setNewUrl(e.target.value)} placeholder="https://..." />
           <Button type="button" onClick={handleAdd} disabled={busyId !== null || !newUrl.trim()}>
             <Plus className="h-4 w-4" /> Agregar

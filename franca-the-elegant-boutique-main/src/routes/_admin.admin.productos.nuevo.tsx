@@ -8,9 +8,9 @@ export const Route = createFileRoute("/_admin/admin/productos/nuevo")({
 
 function NuevoProducto() {
   return (
-    <div className="container-editorial py-12">
+    <div className="container-editorial py-8 md:py-12">
       <span className="text-xs uppercase tracking-brand text-muted-foreground">Catálogo</span>
-      <h1 className="font-serif text-4xl mt-2 mb-10">Nuevo producto</h1>
+      <h1 className="font-serif text-4xl mt-2 mb-6 md:mb-10">Nuevo producto</h1>
       <ProductoForm mode="create" />
     </div>
   );

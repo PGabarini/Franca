@@ -1,13 +1,19 @@
 import { supabase } from "@/integrations/supabase/client";
+import { reducirImagen } from "@/lib/image-resize";
 
 const BUCKET = "productos";
 const MAX_BYTES = 5 * 1024 * 1024; // 5MB
 const ALLOWED = ["image/jpeg", "image/png", "image/webp", "image/avif"];
 
-export async function uploadProductImage(file: File): Promise<string> {
+/** Para el `accept` de los inputs. Al no incluir HEIC, el iPhone convierte la foto a JPG solo. */
+export const IMAGE_ACCEPT = ALLOWED.join(",");
+
+export async function uploadProductImage(original: File): Promise<string> {
+  let file = original;
   if (!ALLOWED.includes(file.type)) {
     throw new Error(`Formato no soportado (${file.type || "desconocido"}). Usá JPG, PNG, WEBP o AVIF.`);
   }
+  if (file.size > MAX_BYTES) file = (await reducirImagen(file)) ?? file;
   if (file.size > MAX_BYTES) {
     throw new Error("La imagen supera 5MB.");
   }
